@@ -15,8 +15,8 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v7
 
-      - name: Extract source zip
-        run: unzip -o mugen-c-fighter-source.zip -d .
+      - name: Extract fixed.zip
+        run: unzip -o fixed.zip -d .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v6

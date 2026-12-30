@@ -15,8 +15,17 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v7
 
-      - name: Extract fixed.zip
-        run: unzip -o fixed.zip -d .
+      - name: Extract fixed.zip if present
+        run: |
+          if [ -f fixed.zip ]; then
+            unzip -o fixed.zip -d .
+          fi
+
+      - name: Fetch stb_image.h
+        run: |
+          mkdir -p app/src/main/cpp/third_party/stb
+          curl -fsSL https://raw.githubusercontent.com/nothings/stb/master/stb_image.h \
+            -o app/src/main/cpp/third_party/stb/stb_image.h
 
       - name: Set up JDK 17
         uses: actions/setup-java@v6
